@@ -170,19 +170,48 @@ void DiagnosticTool::selectMode() {
         std::cout << "  Connected: Simulation Mode\n";
     } else {
         simMode = false;
-        std::cout << "  Enter serial port path [/dev/ttyUSB0]: ";
-        std::string port;
-        std::getline(std::cin, port);
-        if (port.empty()) port = "/dev/ttyUSB0";
+        std::cout << "\n  Scanning for OBD adapter...\n";
 
-        auto sp = std::make_unique<SerialPort>(port);
+        auto [port, baud] = SerialPort::autoDetect();
+
+        if (!port.empty()) {
+            std::cout << "  Adapter found: " << port << " at " << baud << " baud\n";
+        } else {
+            // Fix 2: Bluetooth pairing guidance shown when nothing is found
+            std::cout << "\n  No adapter detected.\n";
+            std::cout << "\n  Bluetooth troubleshooting steps:\n";
+            std::cout << "    1. Make sure the ELM327 adapter is powered on\n";
+            std::cout << "    2. Check if it is already paired:\n";
+            std::cout << "           bluetoothctl paired-devices\n";
+            std::cout << "    3. If not paired, run:\n";
+            std::cout << "           sudo bluetoothctl\n";
+            std::cout << "           > scan on\n";
+            std::cout << "           > pair <MAC_ADDRESS>\n";
+            std::cout << "           > trust <MAC_ADDRESS>\n";
+            std::cout << "           > quit\n";
+            std::cout << "    4. Bind Bluetooth adapter to a serial port:\n";
+            std::cout << "           sudo rfcomm bind 0 <MAC_ADDRESS>\n";
+            std::cout << "    5. Re-run this tool — it will find /dev/rfcomm0\n";
+            std::cout << "\n  Or enter a port path manually (press Enter to cancel): ";
+            std::getline(std::cin, port);
+            baud = 38400;
+        }
+
+        if (port.empty()) {
+            std::cout << "  No port specified. Falling back to simulation.\n";
+            simMode = true;
+            iface   = std::make_unique<VehicleSimulator>();
+            return;
+        }
+
+        auto sp = std::make_unique<SerialPort>(port, baud);
         std::cout << "  Connecting to " << port << "...\n";
         if (!sp->connect()) {
             std::cout << "  Connection failed. Falling back to simulation.\n";
             simMode = true;
             iface   = std::make_unique<VehicleSimulator>();
         } else {
-            std::cout << "  Connected to " << port << "\n";
+            std::cout << "  Connected.\n";
             iface = std::move(sp);
         }
     }

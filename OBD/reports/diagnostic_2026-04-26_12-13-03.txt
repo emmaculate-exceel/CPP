@@ -1,0 +1,36 @@
+Vehicle Diagnostic Report
+Generated : 2026-04-26 12:13:03
+Mode      : Simulation
+========================================================
+
+VIN: 1G1JC5444R7221234
+
+LIVE SENSOR SNAPSHOT
+----------------------------------------
+Engine RPM                       1597.00  RPM
+Vehicle Speed                      60.00  km/h
+Coolant Temperature                90.00  C
+Throttle Position                  15.29  %
+Engine Load                        63.92  %
+Fuel Pressure                      87.00  kPa
+Intake Air Temperature             45.00  C
+MAF Air Flow Rate                   4.17  g/s
+Battery Voltage                    13.08  V
+Fuel Level                         49.80  %
+Barometric Pressure               102.00  kPa
+Short Term Fuel Trim B1             0.00  %
+Long Term Fuel Trim B1              7.03  %
+O2 Voltage (B1 S1)                  0.62  V
+
+DIAGNOSTIC TROUBLE CODES
+----------------------------------------
+[CRITICAL]  [P0302]  Cylinder 2 Misfire Detected
+
+FREEZE FRAME (Triggered by: P0302)
+----------------------------------------
+Engine RPM                       1726.00  RPM
+Vehicle Speed                      69.00  km/h
+Coolant Temperature                65.00  C
+Throttle Position                  31.37  %
+Engine Load                        50.20  %
+Fuel Level                         49.80  %
